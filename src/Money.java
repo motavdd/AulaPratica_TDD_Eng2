@@ -2,9 +2,19 @@
 abstract class Money {
 
 	protected int amount;
-
-	public Money() {
-		super();
+	private String currency;
+	
+	Money(int amount, String currency) {
+		this.amount = amount;
+		this.currency = currency;
+	}
+	
+	static Money dollar(int amount){
+		return new Dollar(amount,"USD");
+	}
+	
+	static Money franc(int amount) {
+		return new Franc(amount, "CHF");
 	}
 	
 	public boolean equals(Object object)  {
@@ -12,13 +22,11 @@ abstract class Money {
 	      return amount == money.amount && getClass().equals(money.getClass());
 	}
 	
-	static Dollar dollar(int amount){
-		return new Dollar(amount);
+	String currency() {
+		return currency;
 	}
 	
-	static Franc franc(int amount) {
-		return new Franc(amount);
-	}
 	abstract Money times(int multiplier);
+	
 	
 }
